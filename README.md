@@ -1,25 +1,22 @@
 # Web Security Labs
 
-Hi, I'm Anurag — a final-year BTech Cyber Security student in India. I'm
-preparing for VAPT / junior penetration tester roles, and this repo is where
-I keep the labs I actually do, with my own notes on what I tried, what
-failed, and what finally worked.
+I'm Anurag, a final-year BTech Cyber Security student in India
+preparing for VAPT / junior penetration tester roles. This repository
+contains write-ups of the web security labs I have completed, with
+reproduction steps, evidence screenshots, root cause, and remediation
+for each.
 
-Everything here is done on intentionally vulnerable lab apps (PortSwigger
-Web Security Academy, OWASP Juice Shop). Nothing is tested on real systems.
+All testing is done on intentionally vulnerable lab applications
+(PortSwigger Web Security Academy, OWASP Juice Shop). No production
+systems are tested.
 
-## How I work on a lab
+## Method
 
-I don't start with a payload. My order is:
-
-1. Put a unique marker (usually `test12345`) in the input.
-2. Find where it comes back — page, Inspect, hidden elements. That's the
-   context.
-3. Test which special characters survive: are `< >`, quotes, backslashes
-   encoded or not?
-4. Let the context decide the payload.
-5. Screenshot the proof, then redo the lab later without hints. I only
-   count a lab as "done alone" after that blind redo.
+For each lab I follow the same order: submit a unique marker
+(`test12345`), find where it lands (page, Inspect, hidden elements) to
+identify the context, test which special characters survive encoding,
+and let the context decide the payload. A lab counts as done alone
+only after I redo it later without hints (blind redo).
 
 ## Labs
 
@@ -41,26 +38,25 @@ I don't start with a payload. My order is:
 | 06 | [Stored XSS in `href`](labs/xss/06-href/README.md) | Link URL / scheme | Medium (6.1) | Guided, blind redo pending |
 | 07 | [JS string, quotes escaped](labs/xss/07-js-string-escaped-quote/README.md) | Escaped quote, open backslash | Medium (6.1) | Guided, blind redo pending |
 
-My one-page comparison of the first five XSS contexts is in
-[labs/xss/xss-contexts-map.md](labs/xss/xss-contexts-map.md), and the
-blind-redo screenshots are in
-[labs/xss/blind-redo-19dec/](labs/xss/blind-redo-19dec/).
+A one-page comparison of the first five XSS contexts is in
+[labs/xss/xss-contexts-map.md](labs/xss/xss-contexts-map.md); blind-redo
+screenshots are in [labs/xss/blind-redo-19dec/](labs/xss/blind-redo-19dec/).
 
-## Planned next
+## Planned
 
-These are not done yet — they move up only after I solve them and redo
-them without hints.
+Not yet completed; a category is added only after its labs are solved
+and redone without hints.
 
-- **Access control / IDOR** — two-account testing, horizontal and vertical
-  privilege checks
-- **File upload and LFI / path traversal** — upload validation and file
-  access controls (this is a known gap for me)
-- **Broken authentication** — password reset, OTP rate limiting, session
-  handling
+- **Access control / IDOR** — two-account testing, horizontal and
+  vertical privilege checks
+- **File upload and LFI / path traversal** — upload validation and
+  file access controls
+- **Broken authentication** — password reset, OTP rate limiting,
+  session handling
 - **CSRF and session management** — state-changing requests, session
   lifecycle
 
-## Repo structure
+## Repository structure
 
 ```text
 .
@@ -82,5 +78,4 @@ them without hints.
     └── lab-report-template.md
 ```
 
-Each lab folder has my write-up and the screenshots from my own session.
-Tools I mostly use: Burp Suite, browser dev tools, and a Linux terminal.
+Tools used: Burp Suite, browser developer tools, Linux terminal.
