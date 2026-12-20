@@ -35,8 +35,8 @@ only after I redo it later without hints (blind redo).
 | 03 | [DOM XSS](labs/xss/03-dom-document-write/README.md) | `document.write` sink | Medium (6.1) | Blind redo done, badge note inside |
 | 04 | [Attribute XSS](labs/xss/04-attribute/README.md) | `value="..."` attribute | Medium (6.1) | Blind redo done |
 | 05 | [JavaScript string XSS](labs/xss/05-javascript-string/README.md) | `var searchTerms = '...'` | Medium (6.1) | Blind redo done |
-| 06 | [Stored XSS in `href`](labs/xss/06-href/README.md) | Link URL / scheme | Medium (6.1) | Guided, blind redo pending |
-| 07 | [JS string, quotes escaped](labs/xss/07-js-string-escaped-quote/README.md) | Escaped quote, open backslash | Medium (6.1) | Guided, blind redo pending |
+| 06 | [Stored XSS in `href`](labs/xss/06-href/README.md) | Link URL / scheme | Medium (6.1) | Blind redo done |
+| 07 | [JS string, quotes escaped](labs/xss/07-js-string-escaped-quote/README.md) | Escaped quote, open backslash | Medium (6.1) | Blind redo done |
 
 A one-page comparison of the first five XSS contexts is in
 [labs/xss/xss-contexts-map.md](labs/xss/xss-contexts-map.md); blind-redo

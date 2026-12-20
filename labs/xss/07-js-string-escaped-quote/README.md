@@ -8,7 +8,7 @@
 | Auth required | No |
 | Severity | Medium — CVSS 6.1 (`CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`) |
 | CWE | CWE-79 |
-| Status | Solved guided, blind redo pending |
+| Status | Solved, blind redo done |
 
 ## Summary
 

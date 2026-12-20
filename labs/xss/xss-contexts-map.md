@@ -40,4 +40,4 @@ the input landed in decided the payload shape.
 Two further contexts were completed after this map:
 [anchor `href`](06-href/README.md) (URL scheme not validated) and
 [escaped quotes](07-js-string-escaped-quote/README.md) (backslashes
-not escaped). Both are guided solves; blind redo pending.
+not escaped). Both were later redone without hints.

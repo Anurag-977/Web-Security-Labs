@@ -12,8 +12,8 @@ The context determines the payload shape in each case.
 | 03 | [DOM, `document.write` sink](03-dom-document-write/README.md) | Tracker `img` attribute | Source-to-sink flow in the browser; check hidden elements | Blind redo done (badge stayed Not solved, note inside) |
 | 04 | [Attribute context](04-attribute/README.md) | `value="..."` attribute | `< >` encoded but `"` open allows a new attribute | Blind redo done |
 | 05 | [JavaScript string](05-javascript-string/README.md) | `var searchTerms = '...'` | Close the string, join with an operator | Blind redo done |
-| 06 | [Anchor `href`](06-href/README.md) | Link URL | Quote encoding does not stop a `javascript:` URL | Guided, blind redo pending |
-| 07 | [JS string, quotes escaped](07-js-string-escaped-quote/README.md) | Escaped quote | Backslashes not escaped, so the escape can be neutralized | Guided, blind redo pending |
+| 06 | [Anchor `href`](06-href/README.md) | Link URL | Quote encoding does not stop a `javascript:` URL | Blind redo done |
+| 07 | [JS string, quotes escaped](07-js-string-escaped-quote/README.md) | Escaped quote | Backslashes not escaped, so the escape can be neutralized | Blind redo done |
 
 Also in this folder:
 
