@@ -1,83 +1,86 @@
 # Web Security Labs
 
-Hands-on web application security testing labs: vulnerability analysis, exploitation in controlled environments, evidence-based reporting, and remediation.
+Hi, I'm Anurag — a final-year BTech Cyber Security student in India. I'm
+preparing for VAPT / junior penetration tester roles, and this repo is where
+I keep the labs I actually do, with my own notes on what I tried, what
+failed, and what finally worked.
 
-> All testing in this repository is performed only on intentionally vulnerable applications and lab environments created for education. No production system is tested without written authorization and a defined scope.
+Everything here is done on intentionally vulnerable lab apps (PortSwigger
+Web Security Academy, OWASP Juice Shop). Nothing is tested on real systems.
 
-## Objective
+## How I work on a lab
 
-This portfolio documents practical web security work and shows how I:
+I don't start with a payload. My order is:
 
-- identify and validate vulnerabilities manually,
-- explain root cause and business impact,
-- capture reproducible proof of concept evidence,
-- recommend fixes a developer can implement,
-- write findings in a client-style VAPT report format.
+1. Put a unique marker (usually `test12345`) in the input.
+2. Find where it comes back — page, Inspect, hidden elements. That's the
+   context.
+3. Test which special characters survive: are `< >`, quotes, backslashes
+   encoded or not?
+4. Let the context decide the payload.
+5. Screenshot the proof, then redo the lab later without hints. I only
+   count a lab as "done alone" after that blind redo.
 
-## Tools and platforms
+## Labs
 
-- OWASP Juice Shop and other intentionally vulnerable lab applications
-- Burp Suite for traffic interception, Repeater, and manual testing
-- Browser developer tools
-- Linux terminal
+### [SQL Injection](labs/sql-injection/README.md)
 
-## Completed labs
+| # | Lab | Target | Severity | Status |
+|---|-----|--------|----------|--------|
+| 01 | [Authentication bypass](labs/sql-injection/01-auth-bypass/README.md) | OWASP Juice Shop | Critical (CVSS 9.8) | Done, screenshots pending |
 
-| # | Lab | Vulnerability class | Target | Severity | Status |
-|---|-----|---------------------|--------|----------|--------|
-| 01 | [SQL Injection Authentication Bypass](labs/01-sql-injection-auth-bypass/README.md) | Injection / Broken Authentication | OWASP Juice Shop | Critical | Completed |
-| 02 | [Reflected XSS — HTML Context](labs/02-cross-site-scripting/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed, blind redo done |
-| 03 | [Stored XSS — HTML Context](labs/03-stored-xss/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed, blind redo done |
-| 04 | [DOM XSS — document.write Sink](labs/04-dom-xss/README.md) | DOM Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed, blind redo done |
-| 05 | [Reflected XSS — Attribute Context](labs/05-attribute-xss/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed, blind redo done |
-| 06 | [Reflected XSS — JavaScript String Context](labs/06-javascript-string-xss/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed, blind redo done |
-| 07 | [Stored XSS — Anchor `href` Context](labs/07-href-xss/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed guided, blind redo pending |
-| 08 | [Reflected XSS — JavaScript String, Single Quotes Escaped](labs/08-js-string-escaped-quote-xss/README.md) | Cross-Site Scripting (CWE-79) | PortSwigger Web Security Academy | Medium | Completed guided, blind redo pending |
+### [Cross-Site Scripting (XSS)](labs/xss/README.md)
 
-A one-page comparison of the first five XSS contexts is in
-[labs/xss-five-labs-map.md](labs/xss-five-labs-map.md).
+| # | Lab | Context | Severity | Status |
+|---|-----|---------|----------|--------|
+| 01 | [Reflected XSS](labs/xss/01-reflected-html/README.md) | HTML text | Medium (6.1) | Blind redo done |
+| 02 | [Stored XSS](labs/xss/02-stored-html/README.md) | HTML text, saved comment | High (7.2) | Blind redo done |
+| 03 | [DOM XSS](labs/xss/03-dom-document-write/README.md) | `document.write` sink | Medium (6.1) | Blind redo done, badge note inside |
+| 04 | [Attribute XSS](labs/xss/04-attribute/README.md) | `value="..."` attribute | Medium (6.1) | Blind redo done |
+| 05 | [JavaScript string XSS](labs/xss/05-javascript-string/README.md) | `var searchTerms = '...'` | Medium (6.1) | Blind redo done |
+| 06 | [Stored XSS in `href`](labs/xss/06-href/README.md) | Link URL / scheme | Medium (6.1) | Guided, blind redo pending |
+| 07 | [JS string, quotes escaped](labs/xss/07-js-string-escaped-quote/README.md) | Escaped quote, open backslash | Medium (6.1) | Guided, blind redo pending |
 
-## Planned labs
+My one-page comparison of the first five XSS contexts is in
+[labs/xss/xss-contexts-map.md](labs/xss/xss-contexts-map.md), and the
+blind-redo screenshots are in
+[labs/xss/blind-redo-19dec/](labs/xss/blind-redo-19dec/).
 
-These are planned, not yet completed. A lab moves to the table above only after I can reproduce it without hints and have added evidence.
+## Planned next
 
-| # | Lab | Focus |
-|---|-----|-------|
-| 09 | Broken Access Control / IDOR | Two-account testing, horizontal and vertical privilege checks |
-| 10 | File Upload and Path Traversal / LFI | Upload validation, path handling, and file access controls |
-| 11 | Broken Authentication | Password reset, OTP rate limiting, and session handling |
-| 12 | CSRF and Session Management | State-changing requests and session lifecycle |
+These are not done yet — they move up only after I solve them and redo
+them without hints.
 
-## Repository structure
+- **Access control / IDOR** — two-account testing, horizontal and vertical
+  privilege checks
+- **File upload and LFI / path traversal** — upload validation and file
+  access controls (this is a known gap for me)
+- **Broken authentication** — password reset, OTP rate limiting, session
+  handling
+- **CSRF and session management** — state-changing requests, session
+  lifecycle
+
+## Repo structure
 
 ```text
 .
 ├── README.md
 ├── labs/
-│   ├── 01-sql-injection-auth-bypass/
-│   ├── 02-cross-site-scripting/
-│   ├── 03-stored-xss/
-│   ├── 04-dom-xss/
-│   ├── 05-attribute-xss/
-│   ├── 06-javascript-string-xss/
-│   ├── 07-href-xss/
-│   ├── 08-js-string-escaped-quote-xss/
-│   └── xss-five-labs-map.md
+│   ├── sql-injection/
+│   │   └── 01-auth-bypass/
+│   └── xss/
+│       ├── 01-reflected-html/
+│       ├── 02-stored-html/
+│       ├── 03-dom-document-write/
+│       ├── 04-attribute/
+│       ├── 05-javascript-string/
+│       ├── 06-href/
+│       ├── 07-js-string-escaped-quote/
+│       ├── blind-redo-19dec/
+│       └── xss-contexts-map.md
 └── templates/
     └── lab-report-template.md
 ```
 
-Each completed lab follows the same structure: summary, severity, affected endpoint, reproduction steps, proof of concept, impact, root cause, remediation, and evidence.
-
-## Skills demonstrated
-
-- Manual web application testing with Burp Suite
-- SQL injection analysis and authentication bypass validation
-- XSS context identification: HTML text, stored, DOM source-to-sink, attribute, JavaScript string, anchor `href` URL-scheme, and escaped-quote/backslash contexts
-- HTTP request/response analysis
-- Vulnerability impact and root-cause analysis
-- Remediation planning and security report writing
-
-## Disclaimer
-
-This project is created strictly for educational and ethical security research using intentionally vulnerable applications.
+Each lab folder has my write-up and the screenshots from my own session.
+Tools I mostly use: Burp Suite, browser dev tools, and a Linux terminal.
